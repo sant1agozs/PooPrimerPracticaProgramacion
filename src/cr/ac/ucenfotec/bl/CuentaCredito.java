@@ -1,11 +1,12 @@
 package cr.ac.ucenfotec.bl;
 
 public class CuentaCredito extends Cuenta {
-    private double limiteCredito;
-    private String tipo;
 
-    public CuentaCredito(String numeroCuenta, double saldo, boolean activa, double limiteCredito, String tipo) {
-        super(numeroCuenta, saldo, activa);
+    private double limiteCredito; // valor positivo, pero representa hasta dónde puede bajar el saldo (en negativo)
+    private String tipo;          // Cashback, Millas, etc.
+
+    public CuentaCredito(String numeroCuenta, double limiteCredito, boolean activa, String tipo) {
+        super(numeroCuenta, 0.0, activa); // siempre inicia en 0
         this.limiteCredito = limiteCredito;
         this.tipo = tipo;
     }
@@ -26,24 +27,48 @@ public class CuentaCredito extends Cuenta {
         this.tipo = tipo;
     }
 
-    public void retirar(double monto) {
+     // En creedito, "retirar" puede modelar una compra/pago con la tarjeta.
+
+    @Override
+    public boolean retirar(double monto) {
+        if (!activa || monto <= 0) {
+            return false;
+        }
+        double nuevoSaldo = saldo - monto; // saldo es 0 o negativo
+        if (Math.abs(nuevoSaldo) > limiteCredito) {
+            return false;
+        }
+        saldo = nuevoSaldo;
+        return true;
     }
 
-    public void depositar(double monto) {
+     // En crédito, "depositar" representa un abono.
+
+    @Override
+    public boolean depositar(double monto) {
+        if (!activa || monto <= 0) {
+            return false;
+        }
+        double nuevoSaldo = saldo + monto;
+        if (nuevoSaldo > 0) {
+            return false;
+        }
+        saldo = nuevoSaldo;
+        return true;
     }
 
-    public void abonar(double monto) {
-    }
-
-    public boolean equals(CuentaCredito cuentaComparar) {
-        return numeroCuenta.equals(cuentaComparar.numeroCuenta);
-    }
-
+    @Override
     public String toString() {
-        return "Cuenta Crédito N°: " + numeroCuenta +
-                " | Saldo: $" + saldo +
-                " | Límite: $" + limiteCredito +
-                " | Tipo: " + tipo +
-                " | Activa: " + (activa ? "Sí" : "No");
+        return "CuentaCredito{" +
+                "numeroCuenta='" + numeroCuenta + '\'' +
+                ", saldo=" + saldo +
+                ", activa=" + activa +
+                ", limiteCredito=" + limiteCredito +
+                ", tipo='" + tipo + '\'' +
+                '}';
+    }
+
+    public boolean equals(CuentaCredito otra) {
+        return super.equals(otra);
     }
 }

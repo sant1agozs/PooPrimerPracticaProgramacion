@@ -1,13 +1,14 @@
 package cr.ac.ucenfotec.bl;
 
 public abstract class Cuenta {
+
     protected String numeroCuenta;
     protected double saldo;
     protected boolean activa;
 
-    public Cuenta(String numeroCuenta, double saldo, boolean activa) {
+    public Cuenta(String numeroCuenta, double saldoInicial, boolean activa) {
         this.numeroCuenta = numeroCuenta;
-        this.saldo = saldo;
+        this.saldo = saldoInicial;
         this.activa = activa;
     }
 
@@ -35,17 +36,21 @@ public abstract class Cuenta {
         this.activa = activa;
     }
 
-    public abstract void retirar(double monto);
+    public abstract boolean retirar(double monto);
 
-    public abstract void depositar(double monto);
+    public abstract boolean depositar(double monto);
 
-    public boolean equals(Cuenta cuentaComparar) {
-        return numeroCuenta.equals(cuentaComparar.numeroCuenta);
+    @Override
+    public String toString() {
+        return "Cuenta{" +
+                "numeroCuenta='" + numeroCuenta + '\'' +
+                ", saldo=" + saldo +
+                ", activa=" + activa +
+                '}';
     }
 
-    public String toString() {
-        return "Cuenta N°: " + numeroCuenta +
-                " | Saldo: $" + saldo +
-                " | Activa: " + (activa ? "Sí" : "No");
+    public boolean equals(Cuenta otra) {
+        if (otra == null) return false;
+        return this.numeroCuenta != null && this.numeroCuenta.equals(otra.numeroCuenta);
     }
 }

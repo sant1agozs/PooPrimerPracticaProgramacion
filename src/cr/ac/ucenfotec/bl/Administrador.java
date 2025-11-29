@@ -1,6 +1,7 @@
 package cr.ac.ucenfotec.bl;
 
 public class Administrador {
+
     private String nombreCompleto;
     private String cedula;
     private String correoElectronico;
@@ -45,13 +46,17 @@ public class Administrador {
         this.contrasenia = contrasenia;
     }
 
-    public boolean equals(Administrador adminComparar) {
-        return cedula.equals(adminComparar.cedula);
+    @Override
+    public String toString() {
+        return "Administrador{" +
+                "nombreCompleto='" + nombreCompleto + '\'' +
+                ", cedula='" + cedula + '\'' +
+                ", correoElectronico='" + correoElectronico + '\'' +
+                '}';
     }
 
-    public String toString() {
-        return "Administrador: " + nombreCompleto +
-                " | Cédula: " + cedula +
-                " | Correo: " + correoElectronico;
+    public boolean equals(Administrador otro) {
+        if (otro == null) return false;
+        return this.cedula != null && this.cedula.equals(otro.cedula);
     }
 }

@@ -1,8 +1,10 @@
 package cr.ac.ucenfotec.bl;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Cliente {
+
     private String nombreCompleto;
     private String cedula;
     private String sexo;
@@ -10,9 +12,11 @@ public class Cliente {
     private String profesion;
     private String direccion;
     private String contrasenia;
-    private ArrayList<Cuenta> cuentas;
 
-    public Cliente(String nombreCompleto, String cedula, String sexo, String correoElectronico, String profesion, String direccion, String contrasenia) {
+    private List<Cuenta> cuentas;
+
+    public Cliente(String nombreCompleto, String cedula, String sexo, String correoElectronico,
+                   String profesion, String direccion, String contrasenia) {
         this.nombreCompleto = nombreCompleto;
         this.cedula = cedula;
         this.sexo = sexo;
@@ -79,22 +83,38 @@ public class Cliente {
         this.contrasenia = contrasenia;
     }
 
-    public ArrayList<Cuenta> getCuentas() {
+    public List<Cuenta> getCuentas() {
         return cuentas;
     }
 
-    public void setCuentas(ArrayList<Cuenta> cuentas) {
-        this.cuentas = cuentas;
+    public void agregarCuenta(Cuenta cuenta) {
+        if (cuenta != null) {
+            cuentas.add(cuenta);
+        }
     }
 
-    public boolean equals(Cliente clienteComparar) {
-        return cedula.equals(clienteComparar.cedula);
+    public double calcularSaldoTotal() {
+        double total = 0.0;
+        for (Cuenta c : cuentas) {
+            total += c.getSaldo();
+        }
+        return total;
     }
 
+    @Override
     public String toString() {
-        return "Cliente: " + nombreCompleto +
-                " | Cédula: " + cedula +
-                " | Correo: " + correoElectronico +
-                " | Profesión: " + profesion;
+        return "Cliente{" +
+                "nombreCompleto='" + nombreCompleto + '\'' +
+                ", cedula='" + cedula + '\'' +
+                ", sexo='" + sexo + '\'' +
+                ", correoElectronico='" + correoElectronico + '\'' +
+                ", profesion='" + profesion + '\'' +
+                ", direccion='" + direccion + '\'' +
+                '}';
+    }
+
+    public boolean equals(Cliente otro) {
+        if (otro == null) return false;
+        return this.cedula != null && this.cedula.equals(otro.cedula);
     }
 }
